@@ -1,0 +1,41 @@
+{
+ "contentVersion": "2026.12.22-2",
+ "schemaVersion": 1,
+ "minAppVersion": "0.1.0",
+ "generatedAt": "2026-12-22T10:14:05.673Z",
+ "digest": "f00b8609556e86f972eaae3ee4716118efe1584fb58a3b14e6e7f432e06c27f2",
+ "files": [
+  {
+   "path": "content/exercises-lower.json",
+   "sha256": "66727d9d026cb16c5f9d20e42090a4f713e56cc8057ce723ebf525ae9ccb12c1",
+   "bytes": 49340
+  },
+  {
+   "path": "content/exercises-upper.json",
+   "sha256": "6b158ba06e8a913913abd67549c61eed5aa02cf2beb7c4bd40bad8060bc33703",
+   "bytes": 64881
+  },
+  {
+   "path": "content/exercises-core-stretch.json",
+   "sha256": "5bbce55dec85e5c7ea8a0504456ccb8d22ab67537247c9c36f7383abb3a747f1",
+   "bytes": 32695
+  },
+  {
+   "path": "content/posture-issues.json",
+   "sha256": "a982d5acb59136f8d91fff6cc9f754ab58a268b45759a150f9a94c21f612acc5",
+   "bytes": 11360
+  },
+  {
+   "path": "content/common.json",
+   "sha256": "4bc2002cfcfe43d46c2d72d5f2e270fc2ebd995c680a7f33d3370b450685a2fc",
+   "bytes": 3766
+  },
+  {
+   "path": "content/themes.json",
+   "sha256": "25ccb81e9759d977b6c800f3d71f49050b124901383cda1e0d86ad629ab07351",
+   "bytes": 653
+  }
+ ],
+ "removedExerciseIds": [],
+ "aliases": {}
+}

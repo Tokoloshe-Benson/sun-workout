@@ -1,0 +1,9 @@
+/* 佈景變數：Codex 第3階段改這個檔。app.css 只用這些變數，不寫死顏色。
+   切換方式：<html data-theme data-mode data-style-pack data-low-key data-motion>；角色海報 .poster[data-pose][data-character]。
+   Sun 輸入的文字都有 .user-text，芫荽字型請設在 --font-user。 */
+:root { color-scheme: light; --bg:#f4f6f5; --card:#fff; --text:#1c2628; --muted:#566467; --line:#d5dddb; --accent:#1f6473; --on-accent:#fff; --soft:#e2eeef; --danger:#a83226; --danger-soft:#fbeae7; --warn-soft:#fdf3dc; --poster:linear-gradient(135deg,#1f4d5c,#4d8b8f); --radius:14px; --gap:14px; --tap:48px; --font-ui:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif; --font-user:var(--font-ui); }
+:root[data-theme=warm] { --accent:#8f4a12; --soft:#f8eadb; --bg:#faf6f0; --line:#e5dacb; --poster:linear-gradient(135deg,#6d3510,#d08a3c); }
+:root[data-theme=snow] { --accent:#2c5a94; --soft:#e3ecf7; --bg:#f3f6fa; --line:#d3dde9; --poster:linear-gradient(135deg,#1f3f6b,#7fa6cf); }
+:root[data-mode=dark] { color-scheme: dark; --bg:#12191b; --card:#1c2629; --text:#edf3f2; --muted:#a5b5b6; --line:#344245; --accent:#7cc7cf; --on-accent:#0d2226; --soft:#26383c; --danger:#ff9d90; --danger-soft:#3a2321; --warn-soft:#3a3220; }
+:root[data-mode=dark][data-theme=warm] { --accent:#f0b270; --on-accent:#2a1704; --soft:#3b2d1e; --bg:#1a1511; --card:#261f19; --line:#463a2e; }
+:root[data-mode=dark][data-theme=snow] { --accent:#9cc3f2; --on-accent:#0c1e36; --soft:#25344a; --bg:#111721; --card:#1b2432; --line:#344256; }
