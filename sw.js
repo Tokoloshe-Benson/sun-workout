@@ -1,5 +1,5 @@
 // 由 tools/build.mjs 產生 sw.js，請改 tools/sw.template.js。
-const REV = '0.1.5-0884cca608ba', SHELL = 'sf-shell-' + REV, MEDIA = 'sf-media', ART = 'sf-art';
+const REV = '0.1.5-0e03f213b145', SHELL = 'sf-shell-' + REV, MEDIA = 'sf-media', ART = 'sf-art';
 const FILES = ["./","content/common.json","content/exercises-core-stretch.json","content/exercises-lower.json","content/exercises-upper.json","content/manifest.json","content/posture-issues.json","content/themes.json","css/Iansui-OFL.txt","css/Iansui.woff2","css/app.css","css/theme.css","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","index.html","js/app.js","js/backup.js","js/chart.js","js/content.js","js/db.js","js/device.js","js/media.js","js/model.js","js/session.js","js/store.js","js/timer.js","js/training.js","js/ui.js","manifest.webmanifest"];
 self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))));
 // 只清自己的舊外殼；影片、內容包、圖片不動
