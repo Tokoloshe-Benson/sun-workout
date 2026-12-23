@@ -1,19 +1,19 @@
 {
- "contentVersion": "2026.12.23-8",
+ "contentVersion": "2026.12.23-9",
  "schemaVersion": 1,
  "minAppVersion": "0.1.0",
- "generatedAt": "2026-12-23T10:29:16.043Z",
- "digest": "c5c17a126e058cee4728f68a145c8eddfa515ea40855cdbff360479dbb16643f",
+ "generatedAt": "2026-12-23T10:36:23.038Z",
+ "digest": "17499d853eec4c04ff21a871fb9cd5538413f58c7837f2f89b718a62091c88ac",
  "files": [
   {
    "path": "content/exercises-lower.json",
-   "sha256": "ca8c29d444afc8249613ddd6e5ca41dddad0e2b5abb829ff55f148c4c378860f",
-   "bytes": 66856
+   "sha256": "9a1828a20c5d7cbe05cca5feb6dc801eb27ab8cb25c9167060baad83dfdd0a3c",
+   "bytes": 66844
   },
   {
    "path": "content/exercises-upper.json",
-   "sha256": "eaf8930ca15888f399f0a9186ccfb21553cc11f75851e45060d6954c34c0a068",
-   "bytes": 70917
+   "sha256": "945e2d5f45637f9b7aeb1c7cf943238e3740dc21d91458ba629e65c8f9ad24af",
+   "bytes": 82364
   },
   {
    "path": "content/exercises-core-stretch.json",
