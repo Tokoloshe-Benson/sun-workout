@@ -2,7 +2,11 @@
 import { h } from './ui.js'; import { content } from './content.js'; import * as store from './store.js';
 const MEDIA = 'sf-media';
 const placeholder = t => h('div', { class: 'art-empty' }, h('span', {}, t), h('small', {}, '示範圖準備中'));
-export function artPair(ex, styleId) {
+const POSTURE = { standing: '站姿', 'bent-over': '俯身・臉朝下', seated: '坐姿', kneeling: '跪姿', quadruped: '四足跪姿・臉朝下', prone: '俯臥・臉朝下', supine: '仰臥・臉朝上', 'side-lying': '側躺', hanging: '懸吊' }, VIEW = { front: '圖是正面', side: '圖是側面', back: '圖是背面', top: '圖是從上往下看' }, SIDE = { left: '圖中做左邊', right: '圖中做右邊' };
+/** 方向標示：沒填就不出現；「左右各做」來自動作本來的設定 */
+const poseTags = ex => { const o = ex.orientation || {}, l = [[POSTURE[o.posture], 'posture'], [VIEW[o.view], 'view'], [SIDE[o.side], 'side'], [ex.sides === 'left_right' && '單邊・左右各做', 'sides']].filter(x => x[0]); return l.length > 0 && h('ul', { class: 'pose-tags', 'aria-label': '姿勢與方向' }, l.map(([t, k]) => h('li', { 'data-tag': k }, t))); };
+export const artPair = (ex, styleId) => [poseTags(ex), pairOf(ex, styleId)];
+function pairOf(ex, styleId) {
   const st = ex.media?.styles || {}, set = st[styleId] || st[content.themes.fallback.exerciseArtStyleId] || Object.values(st)[0];
   return h('div', { class: 'art-pair' }, [['start', '開始'], ['end', '結束']].map(([k, label]) => {
     if (!set?.[k]) return placeholder(label);
@@ -10,6 +14,8 @@ export function artPair(ex, styleId) {
     img.onerror = () => b.replaceWith(placeholder(label)); return b;
   }));
 }
+/** 呼吸與節奏，沒填就不出現 */
+export const paceOf = ex => { const l = [['呼吸', ex.breathing], ['節奏', ex.tempo]].filter(x => x[1]); return l.length > 0 && h('div', { class: 'pace' }, l.map(([a, b]) => h('p', {}, h('b', {}, a), b))); };
 function zoom(src, alt) { const d = h('dialog', { class: 'zoom', onclick: () => d.close(), onclose: () => d.remove() }, h('img', { src, alt }), h('button', { class: 'btn' }, '關閉')); document.body.append(d); d.showModal(); }
 const pickName = (list, id, fb) => list.find(x => x.id === id) || list.find(x => x.id === fb);
 const dark = matchMedia('(prefers-color-scheme: dark)'); dark.addEventListener('change', () => applyTheme(store.settings()));

@@ -2,7 +2,7 @@
 import { h, toast, sheet, ask, chips, more } from './ui.js';
 import { loadContent, checkContentUpdate, content, getEx, appVersion } from './content.js';
 import * as store from './store.js'; import * as M from './model.js'; import { parseBackup, summarize, BackupError } from './backup.js';
-import { drawChart, RANGES, inRange } from './chart.js'; import { applyTheme, artPair, poster, companion, styleOptions, place, player, shrinkImage, youtubeId, saveVideoFile, saveYoutube, deleteVideo, contentVideos, downloadVideos } from './media.js';
+import { drawChart, RANGES, inRange } from './chart.js'; import { applyTheme, artPair, paceOf, poster, companion, styleOptions, place, player, shrinkImage, youtubeId, saveVideoFile, saveYoutube, deleteVideo, contentVideos, downloadVideos } from './media.js';
 import { initTraining, trainView, begin, startRest, isTraining, drawTimer, session } from './training.js'; import { isStandalone, isIOS, inAppBrowser, beep } from './device.js';
 
 const view = document.getElementById('view'), MOD = [['strength', '重訓'], ['stretch', '伸展放鬆'], ['posture', '體態困擾']];
@@ -70,14 +70,22 @@ function exercise(id) {
       h('div', { class: 'row wrap' }, h('button', { class: 'btn primary grow', onclick: () => begin(e.nameZh, [{ exerciseId: e.id, exact: true }]) }, '開始做'), h('button', { class: 'btn', onclick: () => startRest(d.restSeconds) }, `計時休息 ${sec(d.restSeconds)}`)),
       h('p', { class: 'safety' }, e.safetyNotes.join(' ')), h('small', {}, `參考劑量，可依當天狀態調整。${e.dosageNote || ''}`)),
     h('div', { class: 'row' }, h('button', { class: 'btn grow', 'aria-pressed': String(fav), onclick: async () => { await store.toggleFav(e.id); render(true); } }, fav ? '★ 已收藏' : '☆ 收藏'), h('button', { class: 'btn grow', onclick: () => addTo(e) }, '＋ 加入套餐')),
-    h('div', { class: 'card' }, h('h2', {}, '怎麼做'), h('ol', { class: 'steps' }, [['準備', e.steps.preparation], ['動作', e.steps.action], ['控制', e.steps.control]].map(([a, b]) => h('li', {}, h('b', {}, a), b)))),
+    h('div', { class: 'card' }, h('h2', {}, '怎麼做'), h('ol', { class: 'steps' }, [['準備', e.steps.preparation], ['動作', e.steps.action], ['控制', e.steps.control]].map(([a, b]) => h('li', {}, h('b', {}, a), b))), paceOf(e)),
     e.module === 'strength' && weightCard(e, last),
     more('常見錯誤', h('ul', {}, e.commonErrors.map(x => h('li', {}, h('b', {}, x.error), '：', x.correction)))),
-    e.muscles.length > 0 && more('用到哪些肌肉', Object.keys(ROLE).map(r => { const l = e.muscles.filter(x => x.role === r); return l.length > 0 && h('p', { class: 'muscle ' + r }, h('b', {}, ROLE[r]), l.map(x => content.muscles[x.muscleId].nameZh).join('、')); }), h('p', { class: 'note' }, e.biomechanics[0])),
+    (e.muscles.length > 0 || e.biomechanics?.length > 0) && more(!e.muscles.length ? '為什麼這樣做' : e.biomechanics?.length > 1 ? '肌肉與發力重點' : '用到哪些肌肉', Object.keys(ROLE).map(r => { const l = e.muscles.filter(x => x.role === r); return l.length > 0 && h('p', { class: 'muscle ' + r }, h('b', {}, ROLE[r]), l.map(x => content.muscles[x.muscleId].nameZh).join('、')); }), e.biomechanics?.length > 1 ? h('ul', {}, e.biomechanics.map(x => h('li', {}, x))) : h('p', { class: 'note' }, e.biomechanics?.[0])),
+    swaps(e),
     more(v ? '示範影片' : '加入示範影片', videoBox(e, v)),
     eye && h('p', { class: 'note' }, '這是眼睛休息提醒，不是視力治療。'),
     more('內容來源', h('p', {}, e.source.name, e.source.url && [' ', h('a', { href: e.source.url, target: '_blank', rel: 'noopener' }, e.source.id)]), h('p', {}, `整理日期 ${e.reviewedAt}・${e.reviewStatus === 'placeholder' ? '暫用內容，之後會更新' : '尚未經專業人員審閱'}`)),
     h('div', { class: 'row' }, prev ? h('a', { class: 'btn grow', href: '#/ex/' + prev.id }, '‹ ' + prev.nameZh) : h('span', { class: 'grow' }), next ? h('a', { class: 'btn grow', href: '#/ex/' + next.id }, next.nameZh + ' ›') : h('span', { class: 'grow' })));
+}
+/** 換個動作：退階、進階、替代、同肌群。沒填的組不出現；原本就有的「在家替代」併進替代動作 */
+function swaps(e) {
+  const alt = [...(e.alternatives || [])]; if (e.homeAltId && !alt.some(x => x.id === e.homeAltId)) alt.push({ id: e.homeAltId, why: '在家也能做' });
+  const row = x => { const t = x.id && getEx(x.id); return t ? link('#/ex/' + t.id, t.nameZh, x.why || partOf(t)) : x.name && h('div', { class: 'item' }, h('span', { class: 'grow' }, x.name, x.why && h('small', {}, x.why))); };
+  const g = [['太難的話（退階）', e.regressions], ['想更有挑戰（進階）', e.progressions], ['換一個做（替代動作）', alt], ['同肌群還可以做', e.sameMuscle]].map(([t, l]) => [t, (l || []).map(row).filter(Boolean)]).filter(x => x[1].length);
+  return g.length > 0 && more('換個動作', g.map(([t, l]) => h('div', { class: 'swap' }, h('h3', {}, t), h('div', { class: 'list' }, l))));
 }
 function weightCard(e, last) {
   const s = store.settings(), logs = store.logs(), labels = [...new Set(logs.filter(l => l.exerciseId === e.id && l.equipmentLabel).map(l => l.equipmentLabel))], pts = M.seriesKeys(logs, e.id);
@@ -93,7 +101,7 @@ function curveBox(e, logs, keys) {
   const box = h('div', { class: 'stack' }), pick = p => { Object.assign(curve, p, { id: e.id }); draw(); };
   const draw = () => {
     const key = keys.some(k => k.key === curve.key) ? curve.key : keys[0].key, unit = key === 'kg' ? '公斤' : '格', all = M.chartPoints(logs, e.id, key, curve.metric), p = inRange(all, curve.range), info = h('p', { class: 'chart-info' });
-    box.replaceChildren(...[keys.length > 1 && chips('器材', keys.map(k => [k.key, k.label]), key, v => pick({ key: v })), chips('看什麼', [['max', '最大重量'], ['e1rm', '推估一次最大'], ['volume', '總訓練量']], curve.metric, v => pick({ metric: v })), seg('期間', RANGES, curve.range, v => pick({ range: v })),
+    box.replaceChildren(...[keys.length > 1 && chips('器材', keys.map(k => { const n = k.key.startsWith('plate|') && k.key.slice(6); return [k.key, n ? ['格｜', h('span', { class: 'user-text' }, n)] : k.label]; }), key, v => pick({ key: v })), chips('看什麼', [['max', '最大重量'], ['e1rm', '推估一次最大'], ['volume', '總訓練量']], curve.metric, v => pick({ metric: v })), seg('期間', RANGES, curve.range, v => pick({ range: v })),
       p.length >= 2 ? drawChart(p, unit, x => { info.replaceChildren(`${day(x.x)}・${x.y} ${unit}${x.reps ? `・${x.reps} 下` : ''}`, x.label ? h('span', { class: 'user-text' }, `・${x.label}`) : ''); }) : h('p', { class: 'note' }, '這段期間至少要有 2 筆紀錄，才會畫出曲線。'), p.length >= 2 && info,
       curve.metric === 'e1rm' && h('small', {}, '用重量和次數推算，只供參考。'), h('ul', { class: 'list' }, all.slice(-5).reverse().map(x => h('li', { class: 'item' }, h('span', { class: 'grow' }, day(x.x), x.label && h('small', { class: 'user-text' }, x.label)), `${x.y} ${unit}`)))].filter(Boolean));
   };

@@ -2,7 +2,7 @@
 import { h, toast, more, ask } from './ui.js';
 import * as S from './session.js'; import * as T from './timer.js'; import * as store from './store.js';
 import { getEx, content } from './content.js'; import { UNIT, lastWeight, resolveForScene } from './model.js';
-import { beep, unlockAudio, keepAwake } from './device.js'; import { artPair, player, poster, companion } from './media.js';
+import { beep, unlockAudio, keepAwake } from './device.js'; import { artPair, paceOf, player, poster, companion } from './media.js';
 export let session = null; let timer = null, busy = false, go = () => {}, rerender = () => {}, tickEl;
 const PREP = 5, LATE = 3000, now = () => Date.now();
 const onTrain = () => location.hash === '#/train';
@@ -120,7 +120,7 @@ export function trainView() {
       : running ? h('p', { class: 'lead center' }, '跟著上方倒數，呼吸保持順順的。') : h('button', { class: 'btn primary big', onclick: () => startHold() }, `開始${side ? side + '，' : ''}停 ${st.holdSeconds} 秒`),
     h('p', { class: 'safety' }, ex ? ex.safetyNotes[0] : '不舒服就停下來。'), buddy,
     v && more('跟影片做', player(v)),
-    ex && more('動作怎麼做', artPair(ex, store.settings().exerciseArtStyleId), h('ol', {}, Object.values(ex.steps).map(x => h('li', {}, x)))),
+    ex && more('動作怎麼做', artPair(ex, store.settings().exerciseArtStyleId), h('ol', {}, Object.values(ex.steps).map(x => h('li', {}, x))), paceOf(ex)),
     more(`全部動作（${s.index + 1}／${s.steps.length}）`, h('ul', { class: 'list' }, s.steps.map((x, i) => h('li', {}, h('button', { class: 'item', 'aria-current': i === s.index ? 'step' : null, onclick: act(async () => { setTimer(null); await setSession(S.goTo(session, i)); }) }, h('span', { class: 'grow' }, x.name), h('small', {}, x.skipped ? '略過' : `${Math.floor(x.done.length / x.sides.length)}／${x.sets} 組`)))))),
     h('div', { class: 'row wrap' },
       h('button', { class: 'btn small', disabled: !s.steps.some(x => x.done.length), onclick: act(async () => { const b = session, n = S.undoSet(b); if (n === b) return; setTimer(null); await saveLog(n, n.steps[n.index]); await setSession(n); toast('已復原上一組'); }) }, '復原上一組'),

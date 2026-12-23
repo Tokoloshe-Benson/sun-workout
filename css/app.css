@@ -120,3 +120,8 @@ label:has(input[type=checkbox]){min-height:44px}
   [src$="/reverse-crunch/slow-loop-v1.webp"],
   [src$="/standing-calf-raise/slow-loop-v1.webp"]
 ) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
+
+/* 專業資訊（v0.1.5，版面骨架）：方向標示 .pose-tags li[data-tag=posture|view|side|sides]、呼吸節奏 .pace、換個動作 .swap，Codex 可再調 */
+.pose-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}.pose-tags li{margin:0;padding:3px 11px;border-radius:99px;background:var(--soft);font-size:.9375rem;font-weight:600}.pose-tags+.art-pair{margin-top:0}details.card>.pose-tags+.art-pair{margin-top:8px}
+.pace{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px}.pace p{margin:0}.pace b{margin-right:8px;color:var(--accent)}
+.swap h3{font-size:.9375rem;margin:4px 0 6px}
