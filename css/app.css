@@ -107,3 +107,16 @@ label:has(input[type=checkbox]){min-height:44px}
 .art-btn > img[src$="/slow-loop-v1.webp"] + span {padding:4px 8px 9px}
 .art-btn > img[src$="/slow-loop-v1.webp"] + span::after {content:" → 結束 → 開始　·　點圖放大"}
 .art-btn > img[src*="/wall-chest-stretch/slow-loop-v1.webp"] + span::after {content:" → 伸展 → 回位　·　停留依計時器"}
+.art-btn > img:is(
+  [src$="/reverse-lunge/slow-loop-v1.webp"],
+  [src$="/single-leg-glute-bridge/slow-loop-v1.webp"],
+  [src$="/donkey-kick/slow-loop-v1.webp"],
+  [src$="/step-up/slow-loop-v1.webp"],
+  [src$="/incline-push-up/slow-loop-v1.webp"],
+  [src$="/knee-push-up/slow-loop-v1.webp"],
+  [src$="/dead-bug/slow-loop-v1.webp"],
+  [src$="/bird-dog/slow-loop-v1.webp"],
+  [src$="/crunch/slow-loop-v1.webp"],
+  [src$="/reverse-crunch/slow-loop-v1.webp"],
+  [src$="/standing-calf-raise/slow-loop-v1.webp"]
+) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
