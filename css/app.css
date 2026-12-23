@@ -95,27 +95,27 @@ label:has(input[type=checkbox]){min-height:44px}
 @media(max-width:370px){[data-page=train] .timer{height:4.875rem}}
 
 /* 20261223 · v6 的五個慢速循環試看。未選取、無圖或未提供動畫時保留原本雙圖。 */
-.art-pair:has(> .art-btn:first-child > img[src$="/slow-loop-v1.webp"]) {
+.art-pair:has(> .art-btn:first-child > img:is([src$="/slow-loop-v1.webp"],[src$="/slow-loop-v2.webp"])) {
   grid-template-columns:minmax(0,1fr);
 }
-.art-pair > .art-btn:first-child:has(> img[src$="/slow-loop-v1.webp"]) {
+.art-pair > .art-btn:first-child:has(> img:is([src$="/slow-loop-v1.webp"],[src$="/slow-loop-v2.webp"])) {
   aspect-ratio:auto;
   height:clamp(192px,32svh,292px);
   width:100%;
 }
-.art-pair > .art-btn:first-child:has(> img[src$="/slow-loop-v1.webp"]) ~ * {display:none}
-.art-btn > img[src$="/slow-loop-v1.webp"] + span {padding:4px 8px 9px}
-.art-btn > img[src$="/slow-loop-v1.webp"] + span::after {content:" → 結束 → 開始　·　點圖放大"}
+.art-pair > .art-btn:first-child:has(> img:is([src$="/slow-loop-v1.webp"],[src$="/slow-loop-v2.webp"])) ~ * {display:none}
+.art-btn > img:is([src$="/slow-loop-v1.webp"],[src$="/slow-loop-v2.webp"]) + span {padding:4px 8px 9px}
+.art-btn > img:is([src$="/slow-loop-v1.webp"],[src$="/slow-loop-v2.webp"]) + span::after {content:" → 結束 → 開始　·　點圖放大"}
 .art-btn > img[src*="/wall-chest-stretch/slow-loop-v1.webp"] + span::after {content:" → 伸展 → 回位　·　停留依計時器"}
 .art-btn > img:is(
   [src$="/reverse-lunge/slow-loop-v1.webp"],
-  [src$="/single-leg-glute-bridge/slow-loop-v1.webp"],
-  [src$="/donkey-kick/slow-loop-v1.webp"],
+  [src$="/single-leg-glute-bridge/slow-loop-v2.webp"],
+  [src$="/donkey-kick/slow-loop-v2.webp"],
   [src$="/step-up/slow-loop-v1.webp"],
   [src$="/incline-push-up/slow-loop-v1.webp"],
   [src$="/knee-push-up/slow-loop-v1.webp"],
-  [src$="/dead-bug/slow-loop-v1.webp"],
-  [src$="/bird-dog/slow-loop-v1.webp"],
+  [src$="/dead-bug/slow-loop-v2.webp"],
+  [src$="/bird-dog/slow-loop-v2.webp"],
   [src$="/crunch/slow-loop-v1.webp"],
   [src$="/reverse-crunch/slow-loop-v1.webp"],
   [src$="/standing-calf-raise/slow-loop-v1.webp"]
@@ -125,3 +125,21 @@ label:has(input[type=checkbox]){min-height:44px}
 .pose-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}.pose-tags li{margin:0;padding:3px 11px;border-radius:99px;background:var(--soft);font-size:.9375rem;font-weight:600}.pose-tags+.art-pair{margin-top:0}details.card>.pose-tags+.art-pair{margin-top:8px}
 .pace{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px}.pace p{margin:0}.pace b{margin-right:8px;color:var(--accent)}
 .swap h3{font-size:.9375rem;margin:4px 0 6px}
+
+/* 20261223 多視角示意圖。手機保留兩個視角的辨識空間。 */
+@media(max-width:519px){
+  .art-pair:has(> .art-btn > img:is([src$="/prone-y-raise/line-start-v2.webp"],[src$="/dumbbell-fly/line-start-v2.webp"])) {
+    grid-template-columns:minmax(0,1fr);
+    gap:6px;
+  }
+  .art-pair > .art-btn:has(> img:is([src*="/prone-y-raise/line-"],[src*="/dumbbell-fly/line-"])) {
+    flex-direction:row-reverse;aspect-ratio:auto;width:100%;height:clamp(176px,53vw,220px);
+    background:#f3f7f7;
+  }
+  .art-pair > .art-btn > img:is([src*="/prone-y-raise/line-"],[src*="/dumbbell-fly/line-"]) {
+    min-width:0;height:100%;width:auto;
+  }
+  .art-pair > .art-btn > img:is([src*="/prone-y-raise/line-"],[src*="/dumbbell-fly/line-"]) + span {
+    writing-mode:vertical-rl;letter-spacing:.2em;padding:7px 6px;background:#d5eae8;color:#164947;border-radius:10px;margin-left:5px
+  }
+}
