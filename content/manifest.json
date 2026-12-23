@@ -1,9 +1,9 @@
 {
- "contentVersion": "2026.12.23-1",
+ "contentVersion": "2026.12.23-2",
  "schemaVersion": 1,
  "minAppVersion": "0.1.0",
- "generatedAt": "2026-12-23T00:50:35.347Z",
- "digest": "996db3f46b8670e72bb511b96831073a2c1cdf2e3ce889587f5aa37c44453d5f",
+ "generatedAt": "2026-12-23T01:05:19.591Z",
+ "digest": "43c59b2bd95b2246140dae6e2bb9b814b6ab4590e05406ff902f8158f29ef113",
  "files": [
   {
    "path": "content/exercises-lower.json",
@@ -32,8 +32,8 @@
   },
   {
    "path": "content/themes.json",
-   "sha256": "55eefa72af8e0a7167e0710e4d246168d149fa8113ad33a55b97fab9abc2b263",
-   "bytes": 996
+   "sha256": "9a69ffd076b5cbdaf9511602853d44bdbaad6d454336d2ad3c7ce7cac49a1a0f",
+   "bytes": 1325
   }
  ],
  "removedExerciseIds": [],
