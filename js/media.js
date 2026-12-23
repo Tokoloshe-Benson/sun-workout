@@ -29,6 +29,21 @@ export function poster(pose, s, { force } = {}) {
   if (ch.id !== 'none' && !s.backgroundImageId) box.append(h('span', { class: 'poster-name' }, ch.name));
   return box;
 }
+/** 陪伴海報：只在有選角色、沒開低調模式時出現，否則回傳 null。
+    place：train／stretch／routines／logs／empty，給 CSS 用。固定用角色圖，不套用首頁的自選圖片和拖移位置。
+    找圖順序：這個畫風的姿勢 → 這個畫風的 welcome → 電影風的姿勢 → 電影風的 welcome；載不到就換下一張，全部沒有就整塊收起。 */
+export function companion(pose, place, s) {
+  const t = content.themes, ch = t.characters.find(x => x.id === s.characterId); if (s.lowKey || !ch || ch.id === 'none') return null;
+  const urls = [...new Set([s.stylePackId, t.fallback.stylePackId].flatMap(p => [ch.posters?.[p]?.[pose], ch.posters?.[p]?.welcome]).filter(Boolean))]; if (!urls.length) return null;
+  const img = h('img', { src: urls.shift(), alt: '', draggable: 'false' }), box = h('div', { class: 'poster companion', 'data-pose': pose, 'data-place': place, 'data-character': ch.id }, img, h('span', { class: 'poster-name' }, ch.name));
+  img.onerror = () => { if (urls.length) img.src = urls.shift(); else box.remove(); }; return box;
+}
+/** 畫風選單：素材還沒做的，在名稱後面標示會沿用什麼。 */
+export function styleOptions(s) {
+  const t = content.themes, all = t.characters.filter(c => c.id !== 'none'), chosen = all.filter(c => c.id === s.characterId), chars = chosen.length ? chosen : all, fb = t.fallback;
+  const mark = (list, has, base, note) => list.map(x => [x.id, x.id === base || has(x.id) ? x.name : `${x.name}（${note}）`]);
+  return { packs: mark(t.stylePacks, id => chars.some(c => Object.keys(c.posters?.[id] || {}).length), fb.stylePackId, '沿用電影風'), arts: mark(t.exerciseArtStyles, id => content.exercises.some(e => e.media?.styles?.[id]), fb.exerciseArtStyleId, '沿用線條圖') };
+}
 /** x、y 是海報寬高的百分比，換螢幕大小位置不會跑掉。 */
 export const place = (img, t) => { img.style.transform = `translate(${t.x}%, ${t.y}%) scale(${t.scale})`; };
 export async function shrinkImage(file) {

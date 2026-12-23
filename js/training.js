@@ -2,7 +2,7 @@
 import { h, toast, more, ask } from './ui.js';
 import * as S from './session.js'; import * as T from './timer.js'; import * as store from './store.js';
 import { getEx, content } from './content.js'; import { UNIT, lastWeight, resolveForScene } from './model.js';
-import { beep, unlockAudio, keepAwake } from './device.js'; import { artPair, player, poster } from './media.js';
+import { beep, unlockAudio, keepAwake } from './device.js'; import { artPair, player, poster, companion } from './media.js';
 export let session = null; let timer = null, busy = false, go = () => {}, rerender = () => {}, tickEl;
 const PREP = 5, LATE = 3000, now = () => Date.now();
 const onTrain = () => location.hash === '#/train';
@@ -26,6 +26,7 @@ export async function begin(name, items, routineId = null) {
 
 /* ---- 計時列 ---- */
 function drawTimer() {
+  drawBuddy();
   const bar = document.getElementById('timer'); bar.hidden = !timer; if (!timer) return bar.replaceChildren();
   tickEl = { time: h('strong', { class: 'timer-time' }), text: h('span', { class: 'timer-text' }) };
   const over = T.isOver(timer, now()), b = (t, f, c = '') => h('button', { class: 'btn ' + c, onclick: f }, t), k = timer.kind;
@@ -33,6 +34,13 @@ function drawTimer() {
     : over && k === 'hold' ? [b('重做', () => startHold()), b('完成', () => finishHold(), 'primary')]
     : [b(T.isPaused(timer) ? '繼續' : '暫停', () => setTimer(T.isPaused(timer) ? T.resume(timer, now()) : T.pause(timer, now()))), b('取消', () => { setTimer(null); rerender(); })];
   bar.className = `timer ${k} ${over ? 'over' : ''}`; bar.replaceChildren(h('div', { class: 'grow' }, tickEl.text, tickEl.time), ...buttons); bar.dataset.over = over; paint();
+}
+/* 訓練中的角色：還沒完成任何一組是熱身，組間休息是陪伴，其他時候收起。只換這一格，不重畫整頁；放在按鈕下方，出現或收起都不會推動按鈕。 */
+let buddy = null;
+function drawBuddy() {
+  if (!buddy) return; const pose = !session || session.finished ? '' : timer?.kind === 'rest' ? 'rest' : session.steps.some(x => x.done.length) ? '' : 'warmup';
+  if (buddy.dataset.pose === pose) return; const p = pose && companion(pose, 'train', store.settings());
+  buddy.dataset.pose = pose; buddy.replaceChildren(...(p ? [p] : []));
 }
 function paint() {
   const n = now(), late = T.overdue(timer, n), over = T.isOver(timer, n);
@@ -93,7 +101,7 @@ export function trainView() {
   const cnt = h('strong', { class: 'count-num' }, s.count), doneBtn = h('button', { class: 'btn primary big', onclick: complete });
   const label = () => { cnt.textContent = session.count; doneBtn.textContent = session.count ? `完成，記 ${session.count} 下` : `完成，記 ${st.repsMax} 下`; };
   const count = d => () => { if (timer?.kind === 'rest') setTimer(null); setSession(S.setCount(session, session.count + d)); label(); };
-  label();
+  label(); buddy = h('div', { class: 'buddy' }); drawBuddy();
   const patch = p => setSession(S.patchStep(session, p));
   const wv = h('input', { type: 'number', inputmode: 'decimal', min: 0, max: 9999, step: 'any', value: st.weightValue ?? '', placeholder: '不記', 'aria-label': '重量', onchange: e => patch({ weightValue: e.target.value === '' ? null : Math.max(0, +e.target.value) }) });
   const bump = d => () => { const x = Math.max(0, Math.round(((+wv.value || 0) + d) * 100) / 100); wv.value = x; patch({ weightValue: x }); };
@@ -104,7 +112,7 @@ export function trainView() {
     st.type === 'reps'
       ? [h('div', { class: 'counter' }, h('button', { class: 'btn round', 'aria-label': '減一下', onclick: count(-1) }, '−'), h('button', { class: 'count', 'aria-label': '加一下', onclick: count(1) }, cnt, h('span', {}, '點一下，加一下'))), doneBtn]
       : running ? h('p', { class: 'lead center' }, '跟著上方倒數，呼吸保持順順的。') : h('button', { class: 'btn primary big', onclick: () => startHold() }, `開始${side ? side + '，' : ''}停 ${st.holdSeconds} 秒`),
-    h('p', { class: 'safety' }, ex ? ex.safetyNotes[0] : '不舒服就停下來。'),
+    h('p', { class: 'safety' }, ex ? ex.safetyNotes[0] : '不舒服就停下來。'), buddy,
     v && more('跟影片做', player(v)),
     ex && more('動作怎麼做', artPair(ex, store.settings().exerciseArtStyleId), h('ol', {}, Object.values(ex.steps).map(x => h('li', {}, x)))),
     more(`全部動作（${s.index + 1}／${s.steps.length}）`, h('ul', { class: 'list' }, s.steps.map((x, i) => h('li', {}, h('button', { class: 'item', 'aria-current': i === s.index ? 'step' : null, onclick: act(async () => { setTimer(null); await setSession(S.goTo(session, i)); }) }, h('span', { class: 'grow' }, x.name), h('small', {}, x.skipped ? '略過' : `${Math.floor(x.done.length / x.sides.length)}／${x.sets} 組`)))))),

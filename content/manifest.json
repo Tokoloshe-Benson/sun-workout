@@ -1,9 +1,9 @@
 {
- "contentVersion": "2026.12.22-4",
+ "contentVersion": "2026.12.23-1",
  "schemaVersion": 1,
  "minAppVersion": "0.1.0",
- "generatedAt": "2026-12-22T11:28:57.515Z",
- "digest": "d1848648cb6564d9b580d9710f7a78f93956c93f138da47d6c6ec7fc0558d245",
+ "generatedAt": "2026-12-23T00:50:35.347Z",
+ "digest": "996db3f46b8670e72bb511b96831073a2c1cdf2e3ce889587f5aa37c44453d5f",
  "files": [
   {
    "path": "content/exercises-lower.json",
@@ -17,8 +17,8 @@
   },
   {
    "path": "content/exercises-core-stretch.json",
-   "sha256": "db920ac8b60ae9f1951bf895bfb906c3f3465c343f4abb6dfb8c567919b93c5a",
-   "bytes": 38861
+   "sha256": "e546a767f96722cee0eea4941219c567fec82b1f1b23bb1cba03613c6fba8198",
+   "bytes": 39092
   },
   {
    "path": "content/posture-issues.json",

@@ -85,3 +85,7 @@ label:has(input[type=checkbox]){min-height:44px}
 .poster img[src^="media/posters/"]{object-position:top center}
 .chips,.seg{overscroll-behavior-inline:contain}
 .user-text,.chip.user-text{font-family:var(--font-user)}
+
+/* 陪伴海報（v0.1.2，版面骨架）：.poster.companion[data-pose][data-place=train|stretch|routines|logs|empty]，Codex 可再調 */
+.poster.companion{height:clamp(100px,15svh,132px);pointer-events:none}.poster.companion[data-place=empty]{height:clamp(140px,26svh,232px)}
+.buddy:empty{display:none}

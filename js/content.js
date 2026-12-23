@@ -1,5 +1,5 @@
 // 內容包（唯讀）。隨程式附一份可離線開；線上有新版時整包下載、驗證後，下次開啟才切換。
-export const appVersion = '0.1.1';
+export const appVersion = '0.1.2';
 const PREFIX = 'sf-content-', FLAG = 'sf-content-active';
 export const content = { exercises: [], byId: new Map() };
 const newer = (a, b) => { const x = a.split(/[.-]/).map(Number), y = b.split(/[.-]/).map(Number); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };

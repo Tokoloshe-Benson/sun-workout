@@ -2,7 +2,7 @@
 import { h, toast, sheet, ask, chips, more } from './ui.js';
 import { loadContent, checkContentUpdate, content, getEx, appVersion } from './content.js';
 import * as store from './store.js'; import * as M from './model.js'; import { parseBackup, summarize, BackupError } from './backup.js';
-import { drawChart, RANGES, inRange } from './chart.js'; import { applyTheme, artPair, poster, place, player, shrinkImage, youtubeId, saveVideoFile, saveYoutube, deleteVideo, contentVideos, downloadVideos } from './media.js';
+import { drawChart, RANGES, inRange } from './chart.js'; import { applyTheme, artPair, poster, companion, styleOptions, place, player, shrinkImage, youtubeId, saveVideoFile, saveYoutube, deleteVideo, contentVideos, downloadVideos } from './media.js';
 import { initTraining, trainView, begin, startRest, isTraining, session } from './training.js'; import { isStandalone, isIOS, inAppBrowser, beep } from './device.js';
 
 const view = document.getElementById('view'), MOD = [['strength', '重訓'], ['stretch', '伸展放鬆'], ['posture', '體態困擾']];
@@ -52,7 +52,7 @@ function find(q) {
   };
   const input = h('input', { type: 'search', class: 'search', placeholder: '找動作、肌肉或英文名', 'aria-label': '搜尋動作', value: q.get('q') || '', oninput: e => { e.target.value ? q.set('q', e.target.value) : q.delete('q'); history.replaceState(null, '', '#/find?' + q); list(); } });
   list();
-  return h('section', { class: 'stack' }, head('找動作'), tabs, input,
+  return h('section', { class: 'stack' }, head('找動作'), tabs, m === 'stretch' && companion('stretch', 'stretch', s), input,
     chips('部位', [['', '全部部位'], ...PART[m]], q.get('part') || '', v => set('part', v)),
     m === 'strength' && chips('器材', [['', '全部器材'], ...Object.entries(EQ).filter(([k]) => k !== 'bench')], q.get('eq') || '', v => { if (v && s.scene === 'home' && !s.homeEquipment.includes(v)) q.set('all', '1'); set('eq', v); }),
     h('div', { class: 'chips' }, h('button', { class: 'chip', 'aria-pressed': String(!!q.get('fav')), onclick: () => set('fav', q.get('fav') ? '' : '1') }, '★ 只看收藏'), m === 'strength' && s.scene === 'home' && h('button', { class: 'chip', 'aria-pressed': String(!q.get('all')), onclick: () => set('all', q.get('all') ? '' : '1') }, '在家可練')), num, out);
@@ -126,7 +126,8 @@ function postureView(id) {
 
 /* ===== 套餐 ===== */
 function routinesView() {
-  return h('section', { class: 'stack' }, head('套餐'), h('div', { class: 'list' }, store.routines().map(r => h('div', { class: 'item' }, h('a', { class: 'grow', href: '#/routine/' + encodeURIComponent(r.id) }, h('span', { class: 'user-text' }, r.name), h('small', {}, `${r.items.length} 個動作・點這裡編輯`)), r.items.length > 0 && h('button', { class: 'btn primary', onclick: () => begin(r.name, r.items, r.id) }, '開始')))),
+  const s = store.settings(), any = store.routines().length > 0;
+  return h('section', { class: 'stack' }, head('套餐'), companion('welcome', any ? 'routines' : 'empty', s), !any && h('p', { class: 'card' }, '還沒有套餐。新增一份，把想做的動作放進去，之後一按就能開始。'), h('div', { class: 'list' }, store.routines().map(r => h('div', { class: 'item' }, h('a', { class: 'grow', href: '#/routine/' + encodeURIComponent(r.id) }, h('span', { class: 'user-text' }, r.name), h('small', {}, `${r.items.length} 個動作・點這裡編輯`)), r.items.length > 0 && h('button', { class: 'btn primary', onclick: () => begin(r.name, r.items, r.id) }, '開始')))),
     h('button', { class: 'btn', onclick: async () => { const r = await store.add('routines', { name: '新套餐', items: [], sortOrder: Math.max(0, ...store.routines().map(x => x.sortOrder)) + 1 }); go('#/routine/' + r.id); } }, '＋ 新增套餐'));
 }
 function routineView(id) {
@@ -152,11 +153,11 @@ let openItem = null;
 /* ===== 紀錄 ===== */
 function logsView() {
   const logs = store.logs().sort((a, b) => b.performedAt.localeCompare(a.performedAt)), w = M.weekSummary(logs);
-  if (!logs.length) return h('section', { class: 'stack' }, head('紀錄'), h('p', { class: 'card' }, '還沒有紀錄。完成一組，這裡就會自動出現。'), h('a', { class: 'btn primary', href: '#/' }, '去首頁開始'));
+  if (!logs.length) return h('section', { class: 'stack' }, head('紀錄'), companion('welcome', 'empty', store.settings()), h('p', { class: 'card' }, '還沒有紀錄。完成一組，這裡就會自動出現。'), h('a', { class: 'btn primary', href: '#/' }, '去首頁開始'));
   const latest = [...new Set(logs.map(l => l.exerciseId))].map(id => ({ id, name: getEx(id)?.nameZh || logs.find(l => l.exerciseId === id).exerciseNameSnapshot, w: M.lastWeight(logs, id) })).filter(x => x.w);
   const setText = l => { const g = []; for (const s of l.sets) { const t = [s.weightValue != null && wt(s), s.reps != null && `${s.reps} 下`, s.holdSeconds != null && `${s.holdSeconds} 秒`].filter(Boolean).join('×'), p = g.at(-1); if (p?.t === t) p.n++; else g.push({ t, n: 1 }); } return g.map(x => x.n > 1 ? `${x.t}（${x.n} 次）` : x.t).join('、'); };
   const byDay = Map.groupBy ? [...Map.groupBy(logs, l => new Date(l.performedAt).toDateString()).values()] : Object.values(logs.reduce((a, l) => ((a[new Date(l.performedAt).toDateString()] ??= []).push(l), a), {}));
-  return h('section', { class: 'stack' }, head('紀錄'), h('div', { class: 'week' }, [['重訓', w.strengthDays + ' 天'], ['伸展', w.stretchDays + ' 天'], ['眼睛休息', w.eyeRest + ' 次']].map(([a, b]) => h('div', {}, h('strong', {}, b), h('small', {}, '本週' + a)))), w.strengthDays === 1 && h('p', { class: 'note' }, '這週已經練 1 天，很好。有力氣再加 1 天。'),
+  return h('section', { class: 'stack' }, head('紀錄'), companion('welcome', 'logs', store.settings()), h('div', { class: 'week' }, [['重訓', w.strengthDays + ' 天'], ['伸展', w.stretchDays + ' 天'], ['眼睛休息', w.eyeRest + ' 次']].map(([a, b]) => h('div', {}, h('strong', {}, b), h('small', {}, '本週' + a)))), w.strengthDays === 1 && h('p', { class: 'note' }, '這週已經練 1 天，很好。有力氣再加 1 天。'),
     latest.length > 0 && more('上次重量', h('div', { class: 'list' }, latest.map(x => link('#/ex/' + x.id, x.name, `${day(x.w.performedAt)}${x.w.equipmentLabel ? '・' + x.w.equipmentLabel : ''}`, h('b', {}, wt(x.w)))))),
     byDay.slice(0, logsShown).map(l => h('div', { class: 'card' }, h('h2', {}, day(l[0].performedAt)), l.map(x => h('div', { class: 'item' }, h('a', { class: 'grow', href: '#/ex/' + x.exerciseId }, x.exerciseNameSnapshot, h('small', {}, setText(x))), h('button', { class: 'btn small', 'aria-label': `刪除 ${x.exerciseNameSnapshot} 紀錄`, onclick: async () => { await store.drop('workoutLogs', x.id); render(true); toast('已刪除', '復原', async () => { await store.undrop('workoutLogs', x.id); render(true); }); } }, '刪除'))))),
     byDay.length > logsShown && h('button', { class: 'btn', onclick: () => { logsShown += 30; render(true); } }, '看更早的'));
@@ -171,7 +172,7 @@ function settingsView() {
     h('div', { class: 'card' }, h('h2', {}, '訓練'), field('常用重量單位', select(Object.entries(M.UNIT), s.weightUnit, v => setS({ weightUnit: v }))), check('時間到發出聲音', s.sound, v => setS({ sound: v })), h('button', { class: 'btn small', onclick: () => beep(2) }, '試聽'), check('訓練時螢幕保持亮著', s.wakeLock, v => setS({ wakeLock: v })), h('p', { class: 'note' }, '鎖住螢幕或切到別的 App 時，沒辦法準時響。回來後會顯示正確時間。')));
 }
 function themeView() {
-  const s = store.settings(), t = content.themes, opt = l => l.map(x => [x.id, x.name]), tr = { ...s.backgroundTransform }, box = poster('welcome', s, { force: true }); box.classList.add('editing');
+  const s = store.settings(), t = content.themes, so = styleOptions(s), opt = l => l.map(x => [x.id, x.name]), tr = { ...s.backgroundTransform }, box = poster('welcome', s, { force: true }); box.classList.add('editing');
   const img = () => box.querySelector('img'), show = () => img() && place(img(), tr), save = () => store.setSettings({ backgroundTransform: { ...tr } }), pts = new Map(); let base;
   const zoom = h('input', { type: 'range', min: 1, max: 4, step: .01, value: tr.scale, 'aria-label': '放大縮小', oninput: e => { tr.scale = +e.target.value; show(); }, onchange: save });
   const snap = () => { const p = [...pts.values()]; base = { ...tr, cx: p.reduce((a, x) => a + x.x, 0) / p.length, cy: p.reduce((a, x) => a + x.y, 0) / p.length, d: p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0 }; };
@@ -180,7 +181,7 @@ function themeView() {
   for (const n of ['pointerup', 'pointercancel']) box.addEventListener(n, e => { pts.delete(e.pointerId); if (pts.size) snap(); else save(); });
   return h('section', { class: 'stack' }, head('外觀與海報', '#/settings'), box, h('p', { class: 'note' }, '拖一拖圖片可以移動，兩指或下面的拉桿可以放大。'), zoom,
     h('div', { class: 'row wrap' }, h('label', { class: 'btn' }, '換成自己的圖片', h('input', { type: 'file', accept: 'image/*', class: 'sr', onchange: async e => { const f = e.target.files[0]; if (!f) return; try { const key = 'bg:' + crypto.randomUUID(), old = s.backgroundImageId; await store.putImage(key, await shrinkImage(f)); await setS({ backgroundImageId: key, backgroundTransform: { x: 0, y: 0, scale: 1 } }); if (old) store.delImage(old); } catch { toast('這張圖片打不開，換一張試試。'); } } })), h('button', { class: 'btn', onclick: () => setS({ backgroundTransform: { x: 0, y: 0, scale: 1 } }) }, '回到原位'), s.backgroundImageId && h('button', { class: 'btn', onclick: async () => { const k = s.backgroundImageId; await setS({ backgroundImageId: null }); store.delImage(k); } }, '拿掉圖片')),
-    h('div', { class: 'card' }, field('角色', select(opt(t.characters), s.characterId, v => setS({ characterId: v, backgroundTransform: { x: 0, y: 0, scale: 1 } }))), t.characters.length > 1 && field('角色畫風', select(opt(t.stylePacks), s.stylePackId, v => setS({ stylePackId: v }))), field('配色', select(opt(t.colorThemes), s.colorThemeId, v => setS({ colorThemeId: v }))), field('明暗', select([['auto', '跟手機一樣'], ['light', '亮色'], ['dark', '深色']], s.colorMode, v => setS({ colorMode: v }))), field('動作圖', select(opt(t.exerciseArtStyles), s.exerciseArtStyleId, v => setS({ exerciseArtStyleId: v }))), check('低調模式（不顯示海報）', s.lowKey, v => setS({ lowKey: v })), check('海報輕微動態', s.motion, v => setS({ motion: v }))));
+    h('div', { class: 'card' }, field('角色', select(opt(t.characters), s.characterId, v => setS({ characterId: v, backgroundTransform: { x: 0, y: 0, scale: 1 } }))), t.characters.length > 1 && field('角色畫風', select(so.packs, s.stylePackId, v => setS({ stylePackId: v }))), field('配色', select(opt(t.colorThemes), s.colorThemeId, v => setS({ colorThemeId: v }))), field('明暗', select([['auto', '跟手機一樣'], ['light', '亮色'], ['dark', '深色']], s.colorMode, v => setS({ colorMode: v }))), field('動作圖', select(so.arts, s.exerciseArtStyleId, v => setS({ exerciseArtStyleId: v }))), check('低調模式（不顯示海報）', s.lowKey, v => setS({ lowKey: v })), check('海報輕微動態', s.motion, v => setS({ motion: v }))));
 }
 function backupView() {
   const auto = store.meta.autoBackups || [], last = store.meta.lastBackupAt;
