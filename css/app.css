@@ -89,3 +89,7 @@ label:has(input[type=checkbox]){min-height:44px}
 /* 陪伴海報（v0.1.2，版面骨架）：.poster.companion[data-pose][data-place=train|stretch|routines|logs|empty]，Codex 可再調 */
 .poster.companion{height:clamp(100px,15svh,132px);pointer-events:none}.poster.companion[data-place=empty]{height:clamp(140px,26svh,232px)}
 .buddy:empty{display:none}
+
+/* 訓練畫面上方固定列（v0.1.3）：倒數、超時、進行中都一樣高，按鈕才不會跳動。改字級時請一起改這裡的高度 */
+[data-page=train] .timer{height:5.75rem}[data-page=train] .timer-text,.timer.idle .timer-time{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}[data-page=train] .timer.idle .timer-time{font-size:1.5rem}[data-page=train] #view{overflow-anchor:none}
+@media(max-width:370px){[data-page=train] .timer{height:4.875rem}}

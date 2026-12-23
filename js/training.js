@@ -24,10 +24,12 @@ export async function begin(name, items, routineId = null) {
   unlockAudio(); keepAwake(set.wakeLock); setTimer(null); await setSession(S.createSession(name, steps, now(), routineId)); go('#/train');
 }
 
-/* ---- 計時列 ---- */
-function drawTimer() {
+/* ---- 計時列：訓練畫面固定保留這一列（高度在 app.css），沒倒數時顯示「第 N 組進行中」，下面的按鈕才不會跳動 ---- */
+export function drawTimer() {
   drawBuddy();
-  const bar = document.getElementById('timer'); bar.hidden = !timer; if (!timer) return bar.replaceChildren();
+  const bar = document.getElementById('timer'), idle = !timer && isTraining() && onTrain(); bar.hidden = !timer && !idle;
+  if (idle) { bar.className = 'timer idle'; bar.dataset.over = ''; return bar.replaceChildren(h('strong', { class: 'timer-time' }, `第 ${session.set} 組進行中`)); }
+  if (!timer) return bar.replaceChildren();
   tickEl = { time: h('strong', { class: 'timer-time' }), text: h('span', { class: 'timer-text' }) };
   const over = T.isOver(timer, now()), b = (t, f, c = '') => h('button', { class: 'btn ' + c, onclick: f }, t), k = timer.kind;
   const buttons = k === 'rest' ? [b('＋30 秒', () => setTimer(T.addTime(timer, 30, now()))), b(over ? '好了' : '結束', () => setTimer(null))]
@@ -40,7 +42,9 @@ let buddy = null;
 function drawBuddy() {
   if (!buddy) return; const pose = !session || session.finished ? '' : timer?.kind === 'rest' ? 'rest' : session.steps.some(x => x.done.length) ? '' : 'warmup';
   if (buddy.dataset.pose === pose) return; const p = pose && companion(pose, 'train', store.settings());
-  buddy.dataset.pose = pose; buddy.replaceChildren(...(p ? [p] : []));
+  // 已經捲到海報下面（在看教學）時，海報出現或收起要把捲動位置補回來，文字才不會跳
+  const view = document.getElementById('view'), past = buddy.isConnected && buddy.nextElementSibling?.getBoundingClientRect().top <= view.getBoundingClientRect().top, before = view.scrollHeight, y = view.scrollTop;
+  buddy.dataset.pose = pose; buddy.replaceChildren(...(p ? [p] : [])); if (past) view.scrollTop = y + view.scrollHeight - before;
 }
 function paint() {
   const n = now(), late = T.overdue(timer, n), over = T.isOver(timer, n);
@@ -73,13 +77,15 @@ async function saveLog(s, st) {
   if (l) { const { id, note, ...rest } = l; await store.upsert('workoutLogs', id, store.find('workoutLogs', id) ? rest : { ...rest, note }); }
   else { const old = store.find('workoutLogs', st.logId); if (old && !old.deletedAt) await store.drop('workoutLogs', st.logId); }
 }
+// 「完成」按下後按鈕留在原位，手滑連按兩下會多記一組，所以剛記完 0.8 秒內的點按不算
+let savedAt = -1e9; const tapDone = () => { if (performance.now() - savedAt > 800) complete(); };
 async function complete() {
   if (busy || !session || session.finished) return; busy = true;
   try {
     const st = S.current(session);
     if (st.type === 'reps' && !session.count) session = S.setCount(session, st.repsMax);
     const r = S.completeSet(session), i = session.index;
-    await saveLog(r.session, r.session.steps[i]); await setSession(r.session);
+    await saveLog(r.session, r.session.steps[i]); await setSession(r.session); savedAt = performance.now();
     if (r.event === 'side') { if (st.type === 'hold') startHold(); else toast('換右邊'); }
     else if (r.event === 'finish') { setTimer(null); await done(); }
     else startRest(r.restSeconds, r.event === 'next' ? '休息，下一個動作' : '休息');
@@ -98,7 +104,7 @@ export function trainView() {
   const s = session, st = S.current(s), ex = getEx(st.exerciseId), side = S.sideName(st.sides[s.side]), v = store.videoOf(st.exerciseId);
   const target = st.type === 'hold' ? `停 ${st.holdSeconds} 秒` : st.repsMin === st.repsMax ? `目標 ${st.repsMax} 下` : `目標 ${st.repsMin}–${st.repsMax} 下`;
   const running = timer && ['prep', 'hold'].includes(timer.kind);
-  const cnt = h('strong', { class: 'count-num' }, s.count), doneBtn = h('button', { class: 'btn primary big', onclick: complete });
+  const cnt = h('strong', { class: 'count-num' }, s.count), doneBtn = h('button', { class: 'btn primary big', onclick: tapDone });
   const label = () => { cnt.textContent = session.count; doneBtn.textContent = session.count ? `完成，記 ${session.count} 下` : `完成，記 ${st.repsMax} 下`; };
   const count = d => () => { if (timer?.kind === 'rest') setTimer(null); setSession(S.setCount(session, session.count + d)); label(); };
   label(); buddy = h('div', { class: 'buddy' }); drawBuddy();

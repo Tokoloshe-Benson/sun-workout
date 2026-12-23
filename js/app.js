@@ -3,7 +3,7 @@ import { h, toast, sheet, ask, chips, more } from './ui.js';
 import { loadContent, checkContentUpdate, content, getEx, appVersion } from './content.js';
 import * as store from './store.js'; import * as M from './model.js'; import { parseBackup, summarize, BackupError } from './backup.js';
 import { drawChart, RANGES, inRange } from './chart.js'; import { applyTheme, artPair, poster, companion, styleOptions, place, player, shrinkImage, youtubeId, saveVideoFile, saveYoutube, deleteVideo, contentVideos, downloadVideos } from './media.js';
-import { initTraining, trainView, begin, startRest, isTraining, session } from './training.js'; import { isStandalone, isIOS, inAppBrowser, beep } from './device.js';
+import { initTraining, trainView, begin, startRest, isTraining, drawTimer, session } from './training.js'; import { isStandalone, isIOS, inAppBrowser, beep } from './device.js';
 
 const view = document.getElementById('view'), MOD = [['strength', '重訓'], ['stretch', '伸展放鬆'], ['posture', '體態困擾']];
 const PART = { strength: [['legs', '腿部'], ['glutes', '臀部'], ['back', '背部'], ['chest', '胸部'], ['shoulders', '肩部'], ['arms', '手臂'], ['core', '核心'], ['calves', '小腿']], stretch: [['neck', '頸肩'], ['chestShoulder', '胸口'], ['lowerBack', '腰背'], ['hip', '髖部'], ['hamstring', '腿後側'], ['calf', '小腿'], ['eyes', '眼睛']] };
@@ -228,7 +228,7 @@ function render(keep) {
   let el; try { el = (pages[a] || missing)(); } catch (e) { console.error(e); el = h('section', { class: 'stack' }, h('h1', {}, '這一頁出了點問題'), h('p', {}, '你的紀錄沒有受影響。'), h('button', { class: 'btn primary', onclick: () => location.reload() }, '重新整理')); }
   view.replaceChildren(el); view.scrollTop = keep === true ? y : 0;
   if (open) { const n = [...view.querySelectorAll('details')]; if (n.length === open.length) n.forEach((d, i) => { d.open = open[i]; }); }
-  document.body.dataset.page = a || 'home'; const tab = { ex: 'find', posture: 'find', routine: 'routines', theme: 'settings', backup: 'settings', storage: 'settings', about: 'settings', install: 'settings', train: '' }[a] ?? a;
+  document.body.dataset.page = a || 'home'; drawTimer(); const tab = { ex: 'find', posture: 'find', routine: 'routines', theme: 'settings', backup: 'settings', storage: 'settings', about: 'settings', install: 'settings', train: '' }[a] ?? a;
   document.getElementById('nav').replaceChildren(...NAV.map(([u, t, i]) => h('a', { href: u, 'data-icon': i, 'aria-current': u === '#/' + tab ? 'page' : null }, t)));
 }
 function banner() {
