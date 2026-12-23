@@ -94,7 +94,7 @@ function curveBox(e, logs, keys) {
   const draw = () => {
     const key = keys.some(k => k.key === curve.key) ? curve.key : keys[0].key, unit = key === 'kg' ? '公斤' : '格', all = M.chartPoints(logs, e.id, key, curve.metric), p = inRange(all, curve.range), info = h('p', { class: 'chart-info' });
     box.replaceChildren(...[keys.length > 1 && chips('器材', keys.map(k => [k.key, k.label]), key, v => pick({ key: v })), chips('看什麼', [['max', '最大重量'], ['e1rm', '推估一次最大'], ['volume', '總訓練量']], curve.metric, v => pick({ metric: v })), seg('期間', RANGES, curve.range, v => pick({ range: v })),
-      p.length >= 2 ? drawChart(p, unit, x => { info.textContent = `${day(x.x)}・${x.y} ${unit}${x.reps ? `・${x.reps} 下` : ''}${x.label ? '・' + x.label : ''}`; }) : h('p', { class: 'note' }, '這段期間至少要有 2 筆紀錄，才會畫出曲線。'), p.length >= 2 && info,
+      p.length >= 2 ? drawChart(p, unit, x => { info.replaceChildren(`${day(x.x)}・${x.y} ${unit}${x.reps ? `・${x.reps} 下` : ''}`, x.label ? h('span', { class: 'user-text' }, `・${x.label}`) : ''); }) : h('p', { class: 'note' }, '這段期間至少要有 2 筆紀錄，才會畫出曲線。'), p.length >= 2 && info,
       curve.metric === 'e1rm' && h('small', {}, '用重量和次數推算，只供參考。'), h('ul', { class: 'list' }, all.slice(-5).reverse().map(x => h('li', { class: 'item' }, h('span', { class: 'grow' }, day(x.x), x.label && h('small', { class: 'user-text' }, x.label)), `${x.y} ${unit}`)))].filter(Boolean));
   };
   draw(); return box;
@@ -158,7 +158,7 @@ function logsView() {
   const setText = l => { const g = []; for (const s of l.sets) { const t = [s.weightValue != null && wt(s), s.reps != null && `${s.reps} 下`, s.holdSeconds != null && `${s.holdSeconds} 秒`].filter(Boolean).join('×'), p = g.at(-1); if (p?.t === t) p.n++; else g.push({ t, n: 1 }); } return g.map(x => x.n > 1 ? `${x.t}（${x.n} 次）` : x.t).join('、'); };
   const byDay = Map.groupBy ? [...Map.groupBy(logs, l => new Date(l.performedAt).toDateString()).values()] : Object.values(logs.reduce((a, l) => ((a[new Date(l.performedAt).toDateString()] ??= []).push(l), a), {}));
   return h('section', { class: 'stack' }, head('紀錄'), companion('welcome', 'logs', store.settings()), h('div', { class: 'week' }, [['重訓', w.strengthDays + ' 天'], ['伸展', w.stretchDays + ' 天'], ['眼睛休息', w.eyeRest + ' 次']].map(([a, b]) => h('div', {}, h('strong', {}, b), h('small', {}, '本週' + a)))), w.strengthDays === 1 && h('p', { class: 'note' }, '這週已經練 1 天，很好。有力氣再加 1 天。'),
-    latest.length > 0 && more('上次重量', h('div', { class: 'list' }, latest.map(x => link('#/ex/' + x.id, x.name, `${day(x.w.performedAt)}${x.w.equipmentLabel ? '・' + x.w.equipmentLabel : ''}`, h('b', {}, wt(x.w)))))),
+    latest.length > 0 && more('上次重量', h('div', { class: 'list' }, latest.map(x => link('#/ex/' + x.id, x.name, [day(x.w.performedAt), x.w.equipmentLabel && h('span', { class: 'user-text' }, `・${x.w.equipmentLabel}`)], h('b', {}, wt(x.w)))))),
     byDay.slice(0, logsShown).map(l => h('div', { class: 'card' }, h('h2', {}, day(l[0].performedAt)), l.map(x => h('div', { class: 'item' }, h('a', { class: 'grow', href: '#/ex/' + x.exerciseId }, x.exerciseNameSnapshot, h('small', {}, setText(x))), h('button', { class: 'btn small', 'aria-label': `刪除 ${x.exerciseNameSnapshot} 紀錄`, onclick: async () => { await store.drop('workoutLogs', x.id); render(true); toast('已刪除', '復原', async () => { await store.undrop('workoutLogs', x.id); render(true); }); } }, '刪除'))))),
     byDay.length > logsShown && h('button', { class: 'btn', onclick: () => { logsShown += 30; render(true); } }, '看更早的'));
 }
