@@ -106,7 +106,7 @@ label:has(input[type=checkbox]){min-height:44px}
 .art-pair > .art-btn:first-child:has(> img:is([src$="/slow-loop-v1.webp"],[src$="/slow-loop-v2.webp"])) ~ * {display:none}
 .art-btn > img:is([src$="/slow-loop-v1.webp"],[src$="/slow-loop-v2.webp"]) + span {padding:4px 8px 9px}
 .art-btn > img:is([src$="/slow-loop-v1.webp"],[src$="/slow-loop-v2.webp"]) + span::after {content:" → 結束 → 開始　·　點圖放大"}
-.art-btn > img[src*="/wall-chest-stretch/slow-loop-v1.webp"] + span::after {content:" → 伸展 → 回位　·　停留依計時器"}
+.art-btn > img[src*="/wall-chest-stretch/slow-loop-v2.webp"] + span::after {content:" → 伸展 → 回位　·　停留依計時器"}
 .art-btn > img:is(
   [src$="/reverse-lunge/slow-loop-v2.webp"],
   [src$="/single-leg-glute-bridge/slow-loop-v2.webp"],
@@ -118,7 +118,7 @@ label:has(input[type=checkbox]){min-height:44px}
   [src$="/bird-dog/slow-loop-v2.webp"],
   [src$="/crunch/slow-loop-v2.webp"],
   [src$="/reverse-crunch/slow-loop-v2.webp"],
-  [src$="/standing-calf-raise/slow-loop-v1.webp"]
+  [src$="/standing-calf-raise/slow-loop-v2.webp"]
 ) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
 
 /* 專業資訊（v0.1.5，版面骨架）：方向標示 .pose-tags li[data-tag=posture|view|side|sides]、呼吸節奏 .pace、換個動作 .swap，Codex 可再調 */
@@ -128,18 +128,18 @@ label:has(input[type=checkbox]){min-height:44px}
 
 /* 20261223 多視角示意圖。手機保留兩個視角的辨識空間。 */
 @media(max-width:519px){
-  .art-pair:has(> .art-btn > img:is([src$="/prone-y-raise/line-start-v2.webp"],[src$="/dumbbell-fly/line-start-v2.webp"])) {
+  .art-pair:has(> .art-btn > img:is([src$="/prone-y-raise/line-start-v2.webp"],[src$="/dumbbell-fly/line-start-v2.webp"],[src$="/dumbbell-reverse-fly/line-start-v2.webp"],[src$="/cable-face-pull/line-start-v2.webp"],[src$="/dumbbell-russian-twist/line-start-v2.webp"])) {
     grid-template-columns:minmax(0,1fr);
     gap:6px;
   }
-  .art-pair > .art-btn:has(> img:is([src*="/prone-y-raise/line-"],[src*="/dumbbell-fly/line-"])) {
+  .art-pair > .art-btn:has(> img:is([src*="/prone-y-raise/line-"],[src*="/dumbbell-fly/line-"],[src*="/dumbbell-reverse-fly/line-"],[src*="/cable-face-pull/line-"],[src*="/dumbbell-russian-twist/line-"])) {
     flex-direction:row-reverse;aspect-ratio:auto;width:100%;height:clamp(176px,53vw,220px);
     background:#f3f7f7;
   }
-  .art-pair > .art-btn > img:is([src*="/prone-y-raise/line-"],[src*="/dumbbell-fly/line-"]) {
+  .art-pair > .art-btn > img:is([src*="/prone-y-raise/line-"],[src*="/dumbbell-fly/line-"],[src*="/dumbbell-reverse-fly/line-"],[src*="/cable-face-pull/line-"],[src*="/dumbbell-russian-twist/line-"]) {
     min-width:0;height:100%;width:auto;
   }
-  .art-pair > .art-btn > img:is([src*="/prone-y-raise/line-"],[src*="/dumbbell-fly/line-"]) + span {
+  .art-pair > .art-btn > img:is([src*="/prone-y-raise/line-"],[src*="/dumbbell-fly/line-"],[src*="/dumbbell-reverse-fly/line-"],[src*="/cable-face-pull/line-"],[src*="/dumbbell-russian-twist/line-"]) + span {
     writing-mode:vertical-rl;letter-spacing:.2em;padding:7px 6px;background:#d5eae8;color:#164947;border-radius:10px;margin-left:5px
   }
 }
