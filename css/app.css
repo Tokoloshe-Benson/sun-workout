@@ -191,3 +191,19 @@ dialog.zoom:has(> img:is(
   [src$="/hanuman-4-seated-forward-reach/slow-loop-v1.webp"]
 ))::before {display:block;text-align:center;font-size:.875rem;margin-bottom:8px;content:"只示範進入與回位・次數依教學"}
 dialog.zoom:has(> img[src$="/slow-loop-v1.webp"]) img {max-height:min(75dvh,calc(100dvh - 148px))}
+
+/* 20261225：慢速循環第 4 批彈力帶。 */
+.art-btn > img:is(
+  [src$="/band-clamshell/slow-loop-v1.webp"],
+  [src$="/band-lateral-walk/slow-loop-v1.webp"],
+  [src$="/band-lat-pulldown/slow-loop-v1.webp"],
+  [src$="/band-chest-press/slow-loop-v1.webp"],
+  [src$="/band-pull-apart/slow-loop-v1.webp"],
+  [src$="/band-lateral-raise/slow-loop-v1.webp"],
+  [src$="/band-external-rotation/slow-loop-v1.webp"],
+  [src$="/band-biceps-curl/slow-loop-v1.webp"],
+  [src$="/band-overhead-triceps-extension/slow-loop-v1.webp"],
+  [src$="/band-pallof-press/slow-loop-v1.webp"],
+  [src$="/band-plantar-flexion/slow-loop-v1.webp"],
+  [src$="/band-dorsiflexion/slow-loop-v1.webp"]
+) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
