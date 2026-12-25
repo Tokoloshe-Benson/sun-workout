@@ -143,3 +143,51 @@ label:has(input[type=checkbox]){min-height:44px}
     writing-mode:vertical-rl;letter-spacing:.2em;padding:7px 6px;background:#d5eae8;color:#164947;border-radius:10px;margin-left:5px
   }
 }
+
+/* 20261225：慢速循環第 3 批。按原教學區分停留、計次與一般動作。 */
+.art-btn > img:is(
+  [src$="/wall-sit/slow-loop-v1.webp"],
+  [src$="/plank/slow-loop-v1.webp"],
+  [src$="/side-plank/slow-loop-v1.webp"],
+  [src$="/hanuman-finish-split/slow-loop-v1.webp"],
+  [src$="/eye-rest/slow-loop-v1.webp"],
+  [src$="/neck-side-stretch/slow-loop-v1.webp"],
+  [src$="/child-pose/slow-loop-v1.webp"],
+  [src$="/half-kneeling-hip-flexor/slow-loop-v1.webp"],
+  [src$="/supine-hamstring-stretch/slow-loop-v1.webp"],
+  [src$="/wall-calf-stretch/slow-loop-v1.webp"]
+) + span::after {content:" → 進入與回位示範・停留依計時器"}
+.art-btn > img:is(
+  [src$="/hanuman-1-half-split-rock/slow-loop-v1.webp"],
+  [src$="/hanuman-2-low-lunge-backbend/slow-loop-v1.webp"],
+  [src$="/hanuman-3-lunge-quad-pull/slow-loop-v1.webp"],
+  [src$="/hanuman-4-seated-forward-reach/slow-loop-v1.webp"]
+) + span::after {content:" → 進入與回位示範・次數依教學"}
+.art-btn > img:is(
+  [src$="/superman/slow-loop-v1.webp"],
+  [src$="/prone-y-raise/slow-loop-v1.webp"],
+  [src$="/pike-push-up/slow-loop-v1.webp"],
+  [src$="/close-grip-push-up/slow-loop-v1.webp"],
+  [src$="/single-leg-calf-raise/slow-loop-v1.webp"],
+  [src$="/bent-knee-calf-raise/slow-loop-v1.webp"],
+  [src$="/wall-tibialis-raise/slow-loop-v1.webp"]
+) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
+dialog.zoom:has(> img:is(
+  [src$="/wall-sit/slow-loop-v1.webp"],
+  [src$="/plank/slow-loop-v1.webp"],
+  [src$="/side-plank/slow-loop-v1.webp"],
+  [src$="/hanuman-finish-split/slow-loop-v1.webp"],
+  [src$="/eye-rest/slow-loop-v1.webp"],
+  [src$="/neck-side-stretch/slow-loop-v1.webp"],
+  [src$="/child-pose/slow-loop-v1.webp"],
+  [src$="/half-kneeling-hip-flexor/slow-loop-v1.webp"],
+  [src$="/supine-hamstring-stretch/slow-loop-v1.webp"],
+  [src$="/wall-calf-stretch/slow-loop-v1.webp"]
+))::before {display:block;text-align:center;font-size:.875rem;margin-bottom:8px;content:"只示範進入與回位・停留依計時器"}
+dialog.zoom:has(> img:is(
+  [src$="/hanuman-1-half-split-rock/slow-loop-v1.webp"],
+  [src$="/hanuman-2-low-lunge-backbend/slow-loop-v1.webp"],
+  [src$="/hanuman-3-lunge-quad-pull/slow-loop-v1.webp"],
+  [src$="/hanuman-4-seated-forward-reach/slow-loop-v1.webp"]
+))::before {display:block;text-align:center;font-size:.875rem;margin-bottom:8px;content:"只示範進入與回位・次數依教學"}
+dialog.zoom:has(> img[src$="/slow-loop-v1.webp"]) img {max-height:min(75dvh,calc(100dvh - 148px))}
