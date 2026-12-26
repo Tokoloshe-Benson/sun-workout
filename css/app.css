@@ -230,3 +230,19 @@ dialog.zoom:has(> img[src$="/slow-loop-v1.webp"]) img {max-height:min(75dvh,calc
   [src$="/dumbbell-standing-calf-raise/slow-loop-v1.webp"],
   [src$="/dumbbell-seated-calf-raise/slow-loop-v1.webp"]
 ) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
+
+/* 20261226：慢速循環第 6 批槓鈴與滑輪。 */
+.art-btn > img:is(
+  [src$="/barbell-back-squat/slow-loop-v1.webp"],
+  [src$="/barbell-hip-thrust/slow-loop-v1.webp"],
+  [src$="/barbell-row/slow-loop-v1.webp"],
+  [src$="/barbell-bench-press/slow-loop-v1.webp"],
+  [src$="/barbell-curl/slow-loop-v1.webp"],
+  [src$="/cable-glute-kickback/slow-loop-v1.webp"],
+  [src$="/lat-pulldown/slow-loop-v1.webp"],
+  [src$="/seated-cable-row/slow-loop-v1.webp"],
+  [src$="/cable-chest-fly/slow-loop-v1.webp"],
+  [src$="/cable-face-pull/slow-loop-v1.webp"],
+  [src$="/cable-triceps-pushdown/slow-loop-v1.webp"],
+  [src$="/cable-woodchop/slow-loop-v1.webp"]
+) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
