@@ -11,7 +11,7 @@ export function makeStep(ex, item = {}, level = 'beginner', last = null, unit = 
     sets: item.setsOverride ?? d.sets, repsMin: item.repsOverride ?? d.repsMin, repsMax: item.repsOverride ?? d.repsMax,
     holdSeconds: isHold ? item.holdSecondsOverride ?? d.holdSeconds : null, restSeconds: item.restSecondsOverride ?? d.restSeconds,
     sides: ex.sides === 'left_right' ? ['left', 'right'] : [null], optional: !!ex.optional,
-    weighted: ex.module === 'strength' && !ex.equipment.every(q => ['bodyweight', 'band', 'pullupbar'].includes(q)),
+    weighted: ex.module === 'strength' && !ex.equipment.every(q => ['bodyweight', 'band', 'pullupbar', 'bench'].includes(q)),
     weightValue: last?.weightValue ?? null, weightUnit: last?.weightUnit ?? unit, equipmentLabel: last?.equipmentLabel ?? '',
     logId: uuid(), done: [], skipped: false
   };
