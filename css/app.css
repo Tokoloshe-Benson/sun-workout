@@ -246,3 +246,19 @@ dialog.zoom:has(> img[src$="/slow-loop-v1.webp"]) img {max-height:min(75dvh,calc
   [src$="/cable-triceps-pushdown/slow-loop-v1.webp"],
   [src$="/cable-woodchop/slow-loop-v1.webp"]
 ) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
+
+/* 20261226：慢速循環第 7 批器械與單槓。 */
+.art-btn > img:is(
+  [src$="/leg-press/slow-loop-v1.webp"],
+  [src$="/leg-extension/slow-loop-v1.webp"],
+  [src$="/seated-leg-curl/slow-loop-v1.webp"],
+  [src$="/hip-abduction-machine/slow-loop-v1.webp"],
+  [src$="/machine-row/slow-loop-v1.webp"],
+  [src$="/machine-chest-press/slow-loop-v1.webp"],
+  [src$="/machine-shoulder-press/slow-loop-v1.webp"],
+  [src$="/machine-preacher-curl/slow-loop-v1.webp"],
+  [src$="/machine-seated-calf-raise/slow-loop-v1.webp"],
+  [src$="/leg-press-calf-press/slow-loop-v1.webp"],
+  [src$="/pull-up/slow-loop-v1.webp"],
+  [src$="/hanging-knee-raise/slow-loop-v1.webp"]
+) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
