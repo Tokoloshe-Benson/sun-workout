@@ -207,3 +207,26 @@ dialog.zoom:has(> img[src$="/slow-loop-v1.webp"]) img {max-height:min(75dvh,calc
   [src$="/band-plantar-flexion/slow-loop-v1.webp"],
   [src$="/band-dorsiflexion/slow-loop-v1.webp"]
 ) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
+
+/* 20261226：慢速循環第 5 批啞鈴。 */
+.art-btn > img:is(
+  [src$="/goblet-squat/slow-loop-v1.webp"],
+  [src$="/dumbbell-bulgarian-split-squat/slow-loop-v1.webp"],
+  [src$="/dumbbell-romanian-deadlift/slow-loop-v1.webp"],
+  [src$="/dumbbell-sumo-squat/slow-loop-v1.webp"],
+  [src$="/one-arm-dumbbell-row/slow-loop-v1.webp"],
+  [src$="/dumbbell-bench-press/slow-loop-v1.webp"],
+  [src$="/incline-dumbbell-press/slow-loop-v1.webp"],
+  [src$="/dumbbell-fly/slow-loop-v1.webp"],
+  [src$="/dumbbell-shoulder-press/slow-loop-v1.webp"],
+  [src$="/dumbbell-lateral-raise/slow-loop-v1.webp"],
+  [src$="/dumbbell-front-raise/slow-loop-v1.webp"],
+  [src$="/dumbbell-reverse-fly/slow-loop-v1.webp"],
+  [src$="/dumbbell-biceps-curl/slow-loop-v1.webp"],
+  [src$="/hammer-curl/slow-loop-v1.webp"],
+  [src$="/dumbbell-overhead-triceps-extension/slow-loop-v1.webp"],
+  [src$="/dumbbell-triceps-kickback/slow-loop-v1.webp"],
+  [src$="/dumbbell-russian-twist/slow-loop-v1.webp"],
+  [src$="/dumbbell-standing-calf-raise/slow-loop-v1.webp"],
+  [src$="/dumbbell-seated-calf-raise/slow-loop-v1.webp"]
+) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
