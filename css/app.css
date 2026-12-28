@@ -262,3 +262,21 @@ dialog.zoom:has(> img[src$="/slow-loop-v1.webp"]) img {max-height:min(75dvh,calc
   [src$="/pull-up/slow-loop-v1.webp"],
   [src$="/hanging-knee-raise/slow-loop-v1.webp"]
 ) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
+
+/* 20261228 腿部第 1 批 */
+.art-btn > img:is(
+  [src$="/forward-lunge/slow-loop-v1.webp"],
+  [src$="/lateral-lunge/slow-loop-v1.webp"],
+  [src$="/band-squat/slow-loop-v1.webp"],
+  [src$="/squat-jump/slow-loop-v1.webp"],
+  [src$="/barbell-front-squat/slow-loop-v1.webp"],
+  [src$="/hack-squat/slow-loop-v1.webp"],
+  [src$="/smith-machine-squat/slow-loop-v1.webp"],
+  [src$="/lying-leg-curl/slow-loop-v1.webp"],
+  [src$="/standing-cable-leg-curl/slow-loop-v1.webp"],
+  [src$="/dumbbell-deadlift/slow-loop-v1.webp"],
+  [src$="/barbell-deadlift/slow-loop-v1.webp"],
+  [src$="/barbell-good-morning/slow-loop-v1.webp"],
+  [src$="/nordic-hamstring-curl/slow-loop-v1.webp"],
+  [src$="/hip-adduction-machine/slow-loop-v1.webp"]
+) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}

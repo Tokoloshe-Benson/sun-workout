@@ -1,14 +1,14 @@
 {
- "contentVersion": "2026.12.26-6",
+ "contentVersion": "2026.12.28-1",
  "schemaVersion": 1,
  "minAppVersion": "0.1.0",
- "generatedAt": "2026-12-26T11:28:26.354Z",
- "digest": "540abac068b554ee68f21349e98e724d5a0455c27d613c761b47f837cfdc1186",
+ "generatedAt": "2026-12-28T07:12:37.505Z",
+ "digest": "ced8f002838460aaae308ab1ae80e5dcb83c8f6abad82844e70e8f1f78c9f037",
  "files": [
   {
    "path": "content/exercises-lower.json",
-   "sha256": "0533a9157037c76cb3832028cbc71f8a28d2f2bc992d8b29a5c9e3ce0b9a57c6",
-   "bytes": 109336
+   "sha256": "6b70f3f79c67774cbaeffc2944630e3c5df7caad278b29c670de03e0388a2cb5",
+   "bytes": 113110
   },
   {
    "path": "content/exercises-upper.json",
@@ -32,8 +32,8 @@
   },
   {
    "path": "content/themes.json",
-   "sha256": "d7d252dc375cd9c8838ded4988e7664f4ceb37a155615f607953d11e7e77c484",
-   "bytes": 1384
+   "sha256": "2b93ff5ed78f01843d0f541e1ceb68b7feb5881130b8075666a8bce5272cf568",
+   "bytes": 1385
   }
  ],
  "removedExerciseIds": [],
