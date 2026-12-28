@@ -280,3 +280,21 @@ dialog.zoom:has(> img[src$="/slow-loop-v1.webp"]) img {max-height:min(75dvh,calc
   [src$="/nordic-hamstring-curl/slow-loop-v1.webp"],
   [src$="/hip-adduction-machine/slow-loop-v1.webp"]
 ) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
+
+/* 20261228 臀部第 2 批 */
+.art-btn > img:is(
+  [src$="/band-glute-bridge/slow-loop-v1.webp"],
+  [src$="/dumbbell-hip-thrust/slow-loop-v1.webp"],
+  [src$="/single-leg-dumbbell-hip-thrust/slow-loop-v1.webp"],
+  [src$="/frog-pump/slow-loop-v1.webp"],
+  [src$="/prone-hip-extension/slow-loop-v1.webp"],
+  [src$="/cable-hip-abduction/slow-loop-v1.webp"],
+  [src$="/band-standing-kickback/slow-loop-v1.webp"],
+  [src$="/band-standing-hip-abduction/slow-loop-v1.webp"],
+  [src$="/side-lying-hip-abduction/slow-loop-v1.webp"],
+  [src$="/fire-hydrant/slow-loop-v1.webp"],
+  [src$="/smith-machine-hip-thrust/slow-loop-v1.webp"],
+  [src$="/hip-thrust-machine/slow-loop-v1.webp"],
+  [src$="/roman-chair-hip-extension/slow-loop-v1.webp"],
+  [src$="/cable-hip-extension/slow-loop-v1.webp"]
+) + span::after {content:" ↔ 結束・點圖放大・節奏依教學"}
